@@ -1,0 +1,10 @@
+{% extends "portal/base.html" %}{% load portal_extras %}{% block title %}Approvals{% endblock %}{% block heading %}Result approvals{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Result approvals</h1><p class="muted" style="margin-top:6px">Review computed results, then approve, send back or reject. Publish after approval. <a href="{% url 'controller_missing' %}">See students with missing marks</a>.</p></div>
+ <form method="get" class="card row" style="align-items:flex-end">
+  <div><label class="l" for="status">Status</label><select id="status" name="status" class="field"><option value="ALL" {% if status == 'ALL' %}selected{% endif %}>All</option>{% for k, v in statuses %}<option value="{{ k }}" {% if status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+  <div><label class="l" for="semester">Semester</label><select id="semester" name="semester" class="field"><option value="">All</option>{% for n in semesters %}<option value="{{ n }}" {% if n == sem %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div><button class="btn">Filter</button></form>
+ <div class="card tw" style="padding:6px"><table><thead><tr><th>Student</th><th>Semester</th><th class="num">SGPA</th><th>Result</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for i in items %}<tr><td><span class="bold">{{ i.rec.student.username }}</span><div class="muted small">{{ i.rec.student.display_name }}</div></td><td>{{ i.rec.semester }}</td><td class="num">{{ i.sgpa|default_if_none:"-" }}</td><td>{{ i.result }}</td><td><span class="pill {{ i.rec.status|pill }}">{{ i.rec.status|label }}</span></td><td class="right"><a class="btn sec sm" href="{% url 'controller_review' i.rec.student.pk i.rec.semester %}">Review</a></td></tr>
+  {% empty %}<tr><td colspan="6" class="muted center" style="padding:24px">Nothing here.</td></tr>{% endfor %}</tbody></table></div>
+</div>{% endblock %}

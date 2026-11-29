@@ -1,0 +1,15 @@
+{% extends "portal/base.html" %}{% block title %}Profile{% endblock %}{% block heading %}Profile{% endblock %}
+{% block content %}
+<div class="grid g2">
+ <article class="card"><h2 style="margin-bottom:14px">Your details</h2>
+  <dl class="dl2"><div><dt>ID</dt><dd>{{ user.username }}</dd></div><div><dt>Role</dt><dd>{{ user.get_role_display }}</dd></div>
+  <div><dt>Department</dt><dd>{{ user.department|default:"-" }}</dd></div><div><dt>Programme</dt><dd>{{ user.programme|default:"-" }}</dd></div>
+  {% if user.is_student %}<div><dt>Current semester</dt><dd>{{ user.semester }}</dd></div>{% endif %}</dl>
+  <p class="muted small" style="margin-top:14px">ID, department, programme and semester are managed by the Exam Controller.</p>
+ </article>
+ <form method="post" class="card stack" novalidate><h2>Edit contact details</h2>{% csrf_token %}
+  {% for f in form %}<div><label class="l" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}
+  <div class="row"><button class="btn">Save changes</button><a class="btn sec" href="{% url 'password_change' %}">Change password</a></div>
+ </form>
+</div>
+{% endblock %}

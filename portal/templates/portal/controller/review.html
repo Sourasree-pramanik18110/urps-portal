@@ -1,0 +1,18 @@
+{% extends "portal/base.html" %}{% load portal_extras %}{% block title %}Review result{% endblock %}{% block heading %}Review result{% endblock %}
+{% block content %}<div class="stack">
+ <div class="card row between"><div><h2>{{ student.display_name }} ({{ student.username }}) · Semester {{ sem }}</h2><p class="muted small" style="margin-top:4px">{% if data %}SGPA <b>{{ data.sgpa }}</b> · Result <b>{{ data.result }}</b> · Credits {{ data.earned }} of {{ data.credits }}{% endif %}</p></div>
+  <span class="pill {{ rec.status|pill }}">{{ rec.status|label }}</span></div>
+ {% if rec.note %}<div class="msg warning">Note: {{ rec.note }}</div>{% endif %}
+ {% if data %}{% include "portal/_marksheet.html" %}{% endif %}
+ {% if changes %}<div class="card tw" style="padding:6px"><h2 style="padding:10px 12px 0">Mark corrections</h2><table><thead><tr><th>Course</th><th>Old (int/ext)</th><th>New (int/ext)</th><th>Reason</th><th>By</th><th>When</th></tr></thead><tbody>{% for c in changes %}<tr><td class="bold">{{ c.course.code }}</td><td>{{ c.old_cw }} / {{ c.old_exam }}</td><td>{{ c.new_cw }} / {{ c.new_exam }}</td><td>{{ c.reason }}</td><td>{{ c.changed_by.display_name|default:"-" }}</td><td>{{ c.changed_at|date:"j M Y, H:i" }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+ <form method="post" class="card stack">{% csrf_token %}
+  {% if rec.status == 'PENDING' %}
+   <div><label class="l" for="note">Note (required to reject or send back)</label><input id="note" name="note" class="field" maxlength="300"></div>
+   <div class="row"><button class="btn" name="action" value="approve">Approve</button><button class="btn sec" name="action" value="modify">Send back for changes</button><button class="btn danger" name="action" value="reject">Reject</button></div>
+  {% elif rec.status == 'APPROVED' %}
+   <p class="muted">Publishing makes this result visible to the student and locks the marks.</p>
+   <div class="row"><button class="btn" name="action" value="publish">Publish result</button></div>
+  {% else %}<p class="muted">{% if rec.status == 'PUBLISHED' %}Published{% if rec.published_at %} on {{ rec.published_at|date:"j M Y, H:i" }}{% endif %}. The marks are locked.{% else %}Waiting for faculty to correct the marks. It returns here once they are saved.{% endif %}</p>{% endif %}
+  <a class="btn sec" style="width:fit-content" href="{% url 'controller_approvals' %}">Back to list</a>
+ </form>
+</div>{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "portal/base.html" %}{% load portal_extras %}{% block title %}My results{% endblock %}{% block heading %}My results{% endblock %}
+{% block content %}<div class="stack">
+ <div class="no-print"><h1>My results</h1><p class="muted" style="margin-top:6px">Only published results are shown.</p></div>
+ <form method="get" class="card row no-print" style="align-items:flex-end"><div style="flex:1;min-width:200px"><label class="l" for="semester">Semester</label>
+  <select id="semester" name="semester" class="field">{% for n in semesters %}<option value="{{ n }}" {% if n == sem %}selected{% endif %}>Semester {{ n }}</option>{% endfor %}</select></div><button class="btn">Show result</button></form>
+ {% if available %}
+  <div class="card row between"><div><h2>{{ user.display_name }} · Semester {{ sem }} ({{ user.username }})</h2>
+   <p class="muted small" style="margin-top:4px">SGPA <b>{{ data.sgpa }}</b> · Result <b>{{ data.result }}</b> · Credits earned {{ data.earned }} of {{ data.credits }}</p></div>
+   <div class="row no-print"><button class="btn sec" data-print>Print / Save as PDF</button>{% if can_reval %}<a class="btn sec" href="{% url 'student_revaluation' %}">Request revaluation</a>{% endif %}</div></div>
+  {% include "portal/_marksheet.html" %}
+  <p class="muted small">Grade scale: {% for m, l, p in grade_scale %}{{ l }} {{ p }}{% if not forloop.last %}, {% endif %}{% endfor %}. Marks are out of 100 (internal 40, external 60).{% if can_reval %} Revaluation can be requested until {{ deadline|date:"j M Y, H:i" }}.{% endif %}</p>
+ {% else %}
+  <div class="card stack"><h2>Result not available</h2>
+   {% if status == 'INCOMPLETE' %}<p class="muted">Marks are still pending for this semester. Missing subjects:</p><ul>{% for c in missing %}<li>{{ c.code }} · {{ c.title }}</li>{% empty %}<li>No subjects are configured for this semester.</li>{% endfor %}</ul>
+   {% else %}<p class="muted">The result for semester {{ sem }} is being reviewed by the Examination Controller and has not been published yet.</p>{% endif %}
+   <p><span class="pill {{ status|pill }}">{% if status == 'PUBLISHED' %}Published{% elif status == 'INCOMPLETE' %}Marks pending{% else %}Under review{% endif %}</span></p></div>
+ {% endif %}
+</div>{% endblock %}

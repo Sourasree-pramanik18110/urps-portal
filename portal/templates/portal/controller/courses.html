@@ -1,0 +1,9 @@
+{% extends "portal/base.html" %}{% block title %}Courses{% endblock %}{% block heading %}Courses{% endblock %}
+{% block content %}<div class="stack">
+ <div class="row between"><div><h1>Courses</h1><p class="muted" style="margin-top:6px">Assign a faculty member to each course so they can enter marks.</p></div><a class="btn" href="{% url 'controller_course' %}">Add course</a></div>
+ <form method="get" class="card row" style="align-items:flex-end"><div><label class="l" for="semester">Semester</label><select id="semester" name="semester" class="field"><option value="">All</option>{% for n in semesters %}<option value="{{ n }}" {% if n == sem %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div><button class="btn">Filter</button></form>
+ <div class="card tw" style="padding:6px"><table><thead><tr><th>Code</th><th>Title</th><th class="num">Credits</th><th>Semester</th><th>Faculty</th><th class="num">Marks</th><th></th></tr></thead><tbody>
+  {% for c in courses %}<tr><td class="bold">{{ c.code }}</td><td>{{ c.title }}</td><td class="num">{{ c.credits }}</td><td>{{ c.semester }}</td><td>{% if c.faculty %}{{ c.faculty.display_name }}{% else %}<span class="pill warn">Unassigned</span>{% endif %}</td><td class="num">{{ c.entries }}</td>
+   <td class="right"><div class="row" style="justify-content:flex-end;flex-wrap:nowrap"><a class="btn sec sm" href="{% url 'controller_course' c.pk %}">Edit</a><form method="post" action="{% url 'controller_course_delete' c.pk %}" data-confirm="Delete {{ c.code }}?">{% csrf_token %}<button class="btn danger sm">Delete</button></form></div></td></tr>
+  {% empty %}<tr><td colspan="7" class="muted center" style="padding:24px">No courses.</td></tr>{% endfor %}</tbody></table></div>
+</div>{% endblock %}

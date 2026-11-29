@@ -1,0 +1,9 @@
+{% extends "portal/base.html" %}{% block title %}Missing marks{% endblock %}{% block heading %}Missing marks{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Missing marks</h1><p class="muted" style="margin-top:6px">Students whose marks are incomplete for the chosen semester. Their result cannot be computed until every course has marks.</p></div>
+ <form method="get" class="card row" style="align-items:flex-end"><div><label class="l" for="semester">Semester</label><select id="semester" name="semester" class="field">{% for n in semesters %}<option value="{{ n }}" {% if n == sem %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div><button class="btn">Show</button></form>
+ <p class="muted small">{{ complete }} student(s) have complete marks. {{ rows|length }} student(s) are missing marks in {{ courses|length }} course(s).</p>
+ <div class="card tw" style="padding:6px"><table><thead><tr><th>Student</th><th class="num">Entered</th><th>Missing courses</th></tr></thead><tbody>
+  {% for r in rows %}<tr><td><span class="bold">{{ r.student.username }}</span><div class="muted small">{{ r.student.display_name }}</div></td><td class="num">{{ r.entered }}/{{ courses|length }}</td><td>{% for c in r.missing %}<span class="pill warn">{{ c.code }}</span> {% endfor %}</td></tr>
+  {% empty %}<tr><td colspan="3" class="muted center" style="padding:24px">No missing marks for this semester.</td></tr>{% endfor %}</tbody></table></div>
+</div>{% endblock %}

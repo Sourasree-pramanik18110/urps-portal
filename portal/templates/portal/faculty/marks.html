@@ -1,0 +1,22 @@
+{% extends "portal/base.html" %}{% load portal_extras %}{% block title %}Marks entry{% endblock %}{% block heading %}Marks entry{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Marks entry</h1><p class="muted" style="margin-top:6px">Choose one of your courses, enter internal (0 to {{ max_cw }}) and external (0 to {{ max_exam }}) marks, then save. Nothing is saved if any row is invalid.</p></div>
+ <form method="get" class="card row" style="align-items:flex-end"><div style="flex:1;min-width:240px"><label class="l" for="course">Course</label>
+  <select id="course" name="course" class="field"><option value="">Select a course</option>{% for c in courses %}<option value="{{ c.pk }}" {% if course and c.pk == course.pk %}selected{% endif %}>{{ c.code }} · {{ c.title }} (Semester {{ c.semester }})</option>{% endfor %}</select></div><button class="btn">Open</button></form>
+ {% if not courses %}<div class="card muted">No courses are assigned to you.</div>{% endif %}
+ {% if course %}
+ <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="course" value="{{ course.pk }}">
+  <div class="card tw" style="padding:6px"><table><thead><tr><th>Student</th><th>Semester</th><th>Internal /{{ max_cw }}</th><th>External /{{ max_exam }}</th><th>Result status</th></tr></thead><tbody>
+   {% for r in rows %}<tr><td><span class="bold">{{ r.student.username }}</span><div class="muted small">{{ r.student.display_name }}</div></td><td>{{ r.student.semester }}</td>
+    <td><input class="field cell" name="cw_{{ r.student.pk }}" value="{{ r.cw }}" inputmode="numeric" aria-label="Internal marks {{ r.student.username }}" {% if r.locked %}disabled{% endif %}></td>
+    <td><input class="field cell" name="exam_{{ r.student.pk }}" value="{{ r.exam }}" inputmode="numeric" aria-label="External marks {{ r.student.username }}" {% if r.locked %}disabled{% endif %}>{% if r.error %}<div class="err">{{ r.error }}</div>{% endif %}</td>
+    <td><span class="pill {% if r.locked %}{% elif r.status == 'Marks pending' %}mute{% else %}warn{% endif %}">{% if r.locked %}Published (locked){% else %}{{ r.status }}{% endif %}</span></td></tr>
+   {% empty %}<tr><td colspan="5" class="muted center">No students are enrolled for this course yet.</td></tr>{% endfor %}</tbody></table></div>
+  {% if rows %}<div class="card"><label class="l" for="reason">Reason for correction</label><input id="reason" name="reason" class="field" maxlength="300" value="{{ reason }}" placeholder="Needed only when you change marks that were already saved"></div>
+  <div class="row"><button class="btn">Save marks</button><button class="btn sec" type="button" id="fill">Fill sample marks</button></div>{% endif %}
+ </form>
+ <script>document.getElementById('fill')&&document.getElementById('fill').addEventListener('click',function(){
+  document.querySelectorAll('input[name^=cw_]:not(:disabled)').forEach(function(i){if(!i.value)i.value=Math.round(24+Math.random()*14)});
+  document.querySelectorAll('input[name^=exam_]:not(:disabled)').forEach(function(i){if(!i.value)i.value=Math.round(32+Math.random()*26)});});</script>
+ {% endif %}
+</div>{% endblock %}

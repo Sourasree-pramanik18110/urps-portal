@@ -1,0 +1,15 @@
+{% extends "portal/base.html" %}
+{% block body %}
+<div class="auth">
+ <header class="hero">
+  <div class="brand"><span class="logo" aria-hidden="true">✦</span>University Result Portal</div>
+  <div class="stack"><h1>Your semester results, one clear picture.</h1><p class="muted" style="max-width:420px">Faculty enter marks, the Exam Controller approves and publishes, and students view, print and, if needed, request revaluation.</p></div>
+  <div class="note">Prototype. Subjects and marks are sample data generated for demonstration. They are not official results.</div>
+ </header>
+ <main class="authmain"><div class="authbox">
+  <h2>Student result portal</h2>
+  <div class="tabs"><a href="{% url 'login' %}" {% if request.resolver_match.url_name == 'login' %}class="on" aria-current="page"{% endif %}>Sign in</a><a href="{% url 'signup' %}" {% if request.resolver_match.url_name == 'signup' %}class="on" aria-current="page"{% endif %}>Sign up</a></div>
+  {% block form %}{% endblock %}
+ </div></main>
+</div>
+{% endblock %}

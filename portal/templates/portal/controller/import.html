@@ -1,0 +1,6 @@
+{% extends "portal/base.html" %}{% block title %}Import students{% endblock %}{% block heading %}Import students{% endblock %}
+{% block content %}<div class="stack" style="max-width:760px">
+ <div><h1>Import students</h1><p class="muted" style="margin-top:6px">Upload a CSV with the header <code>student_id,name,email,semester</code>. Optional columns: <code>department</code>, <code>programme</code>, <code>password</code>. Students without a password get the default one set in <code>config/settings.py</code>, and should change it after signing in.</p></div>
+ <form method="post" enctype="multipart/form-data" class="card row" style="align-items:flex-end">{% csrf_token %}<div style="flex:1;min-width:240px"><label class="l" for="file">CSV file (up to 500 rows)</label><input id="file" type="file" name="file" accept=".csv,text/csv" class="field" required></div><button class="btn">Import</button><a class="btn sec" href="{% url 'controller_people' %}">Back</a></form>
+ {% if report %}<div class="card stack"><h2>{{ report.created }} student(s) created</h2>{% if report.errors %}<ul>{% for e in report.errors %}<li class="err">{{ e }}</li>{% endfor %}</ul>{% endif %}</div>{% endif %}
+</div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "portal/base.html" %}{% block title %}Subject analysis{% endblock %}{% block heading %}Subject analysis{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Subject result analysis</h1><p class="muted" style="margin-top:6px">Based on published results only.</p></div>
+ <form method="get" class="card row" style="align-items:flex-end"><div style="flex:1;min-width:240px"><label class="l" for="course">Course</label>
+  <select id="course" name="course" class="field"><option value="">Select a course</option>{% for c in courses %}<option value="{{ c.pk }}" {% if course and c.pk == course.pk %}selected{% endif %}>{{ c.code }} · {{ c.title }}</option>{% endfor %}</select></div><button class="btn">Show</button></form>
+ {% if data %}
+  {% if data.students %}
+  <div class="grid g4"><article class="card"><h3>Students</h3><p class="stat">{{ data.students }}</p></article><article class="card"><h3>Pass percentage</h3><p class="stat">{{ data.pass_percent }}%</p></article>
+   <article class="card"><h3>Average marks</h3><p class="stat">{{ data.average }}</p></article><article class="card"><h3>Highest / lowest</h3><p class="stat" style="font-size:26px">{{ data.highest }} / {{ data.lowest }}</p></article></div>
+  <article class="card"><h2>Grade distribution</h2><div class="bars" style="margin-top:14px">{% for g, n in data.grades %}<div class="bar"><b>{{ g }}</b><i style="width:{% if data.students %}{% widthratio n data.students 100 %}{% else %}0{% endif %}%"></i><span>{{ n }}</span></div>{% endfor %}</div></article>
+  {% else %}<div class="card muted">No published results for this course yet.</div>{% endif %}
+ {% endif %}
+</div>{% endblock %}

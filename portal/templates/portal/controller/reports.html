@@ -1,0 +1,18 @@
+{% extends "portal/base.html" %}{% block title %}Reports{% endblock %}{% block heading %}Reports{% endblock %}
+{% block content %}<div class="stack">
+ <div class="no-print"><h1>Result sheet and statistics</h1><p class="muted" style="margin-top:6px">Based on published results.</p></div>
+ <form method="get" class="card row no-print" style="align-items:flex-end">
+  <div><label class="l" for="semester">Semester</label><select id="semester" name="semester" class="field">{% for n in semesters %}<option value="{{ n }}" {% if n == sem %}selected{% endif %}>Semester {{ n }}</option>{% endfor %}</select></div>
+  <div><label class="l" for="department">Department</label><select id="department" name="department" class="field"><option value="">All</option>{% for d in departments %}<option value="{{ d }}" {% if d == dept %}selected{% endif %}>{{ d }}</option>{% endfor %}</select></div>
+  <button class="btn">Show</button>
+  <a class="btn sec" href="{% url 'controller_reports_csv' %}?semester={{ sem }}&department={{ dept|urlencode }}">Export CSV</a><button class="btn sec" type="button" data-print>Print / Save as PDF</button></form>
+ <h2>Semester {{ sem }}{% if dept %} · {{ dept }}{% endif %}</h2>
+ {% if stats.total %}
+ <div class="grid g4"><article class="card"><h3>Students</h3><p class="stat">{{ stats.total }}</p></article><article class="card"><h3>Pass percentage</h3><p class="stat">{{ stats.pass_percent }}%</p></article>
+  <article class="card"><h3>Failed / backlogs</h3><p class="stat" style="font-size:26px">{{ stats.failed }} / {{ stats.backlogs }}</p></article><article class="card"><h3>Average SGPA</h3><p class="stat">{{ stats.average_sgpa }}</p></article></div>
+ <div class="grid g2"><article class="card"><h2>Toppers</h2><div style="margin-top:8px">{% for t in stats.toppers %}<div class="listrow"><span>{{ forloop.counter }}. {{ t.student.display_name }} <span class="muted">({{ t.student.username }})</span></span><b>{{ t.sgpa }}</b></div>{% endfor %}</div></article>
+  <article class="card"><h2>Grade distribution (all courses)</h2><div class="bars" style="margin-top:14px">{% for g, n in stats.grades %}<div class="bar"><b>{{ g }}</b><i style="width:{% widthratio n stats.grade_max 100 %}%"></i><span>{{ n }}</span></div>{% endfor %}</div></article></div>
+ <div class="card tw" style="padding:6px"><table><thead><tr><th>Roll No</th><th>Name</th>{% for c in courses %}<th class="num">{{ c.code }}</th>{% endfor %}<th class="num">SGPA</th><th>Result</th></tr></thead><tbody>
+  {% for s in sheet %}<tr><td class="bold">{{ s.student.username }}</td><td>{{ s.student.display_name }}</td>{% for r in s.rows %}<td class="num">{{ r.total }} <span class="muted">{{ r.grade }}</span></td>{% endfor %}<td class="num">{{ s.sgpa }}</td><td><span class="pill {% if s.result == 'Fail' %}bad{% endif %}">{{ s.result }}</span></td></tr>{% endfor %}</tbody></table></div>
+ {% else %}<div class="card muted">No published results for this selection.</div>{% endif %}
+</div>{% endblock %}

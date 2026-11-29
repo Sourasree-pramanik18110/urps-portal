@@ -1,0 +1,9 @@
+{% extends "portal/base.html" %}{% block title %}Dashboard{% endblock %}{% block heading %}Dashboard{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Hello, {{ user.display_name }}</h1><p class="muted" style="margin-top:6px">{{ user.department }} · Faculty</p></div>
+ <article class="card stack"><div class="row between"><h2>Your courses</h2><a class="btn" href="{% url 'faculty_marks' %}">Marks entry</a></div>
+  {% if courses %}<div class="tw"><table><thead><tr><th>Code</th><th>Course</th><th>Semester</th><th class="num">Students</th><th class="num">Marks entered</th><th></th></tr></thead><tbody>
+  {% for c in courses %}<tr><td class="bold">{{ c.course.code }}</td><td>{{ c.course.title }}</td><td>{{ c.course.semester }}</td><td class="num">{{ c.enrolled }}</td><td class="num">{{ c.entered }}</td>
+   <td class="right"><a class="btn sec sm" href="{% url 'faculty_marks' %}?course={{ c.course.pk }}">Enter marks</a> <a class="btn sec sm" href="{% url 'analysis' %}?course={{ c.course.pk }}">Analysis</a></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<p class="muted">No courses are assigned to you yet. Ask the Exam Controller to assign courses.</p>{% endif %}</article>
+</div>{% endblock %}

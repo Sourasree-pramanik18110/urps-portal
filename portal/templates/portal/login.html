@@ -1,0 +1,12 @@
+{% extends "portal/_auth_shell.html" %}
+{% block title %}Sign in{% endblock %}
+{% block form %}
+<form method="post" class="card stack">{% csrf_token %}
+ <input type="hidden" name="next" value="{{ next }}">
+ <div><label class="l" for="identity">ID or email</label><input id="identity" name="identity" class="field" value="{{ identity }}" autocomplete="username" required autofocus></div>
+ <div><label class="l" for="password">Password</label><input id="password" name="password" type="password" class="field" autocomplete="current-password" required></div>
+ <button class="btn" style="width:100%">Sign in</button>
+ {% if error %}<p class="err" role="alert">{{ error }}</p>{% endif %}
+ <p class="muted small">Demo accounts (password <b>demo1234</b>): student <b>TMSL-2023-001</b>, faculty <b>FAC-001</b>, controller <b>EXAM-001</b>.</p>
+</form>
+{% endblock %}

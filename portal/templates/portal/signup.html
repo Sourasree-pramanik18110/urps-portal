@@ -1,0 +1,9 @@
+{% extends "portal/_auth_shell.html" %}
+{% block title %}Sign up{% endblock %}
+{% block form %}
+<form method="post" class="card stack" novalidate>{% csrf_token %}
+ {{ form.non_field_errors }}
+ {% for f in form %}<div><label class="l" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}{% if f.help_text %}<span class="helptext">{{ f.help_text|safe }}</span>{% endif %}</div>{% endfor %}
+ <button class="btn" style="width:100%">Create account</button>
+</form>
+{% endblock %}

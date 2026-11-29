@@ -1,0 +1,7 @@
+{% extends "portal/base.html" %}{% block title %}Course{% endblock %}{% block heading %}{% if course %}Edit {{ course.code }}{% else %}Add course{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="card stack" style="max-width:720px" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+ <div class="formgrid">{% for f in form %}<div><label class="l" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}</div>{% endfor %}</div>
+ <p class="muted small">Once results for a semester are published, its course list, credits and semester are locked because published SGPA depends on them.</p>
+ <div class="row"><button class="btn">Save</button><a class="btn sec" href="{% url 'controller_courses' %}">Cancel</a></div>
+</form>{% endblock %}

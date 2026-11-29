@@ -1,0 +1,13 @@
+{% extends "portal/base.html" %}{% load portal_extras %}{% block title %}Revaluation{% endblock %}{% block heading %}Revaluation{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Revaluation</h1><p class="muted" style="margin-top:6px">You can ask for the external marks of a course to be re-checked within {{ days }} days of publication. Each course can be requested once.</p></div>
+ <article class="card stack"><h2>Your requests</h2>
+  {% if requests %}<div class="tw"><table><thead><tr><th>Course</th><th>Reason</th><th>Status</th><th class="num">Old external</th><th class="num">New external</th><th>Note</th></tr></thead><tbody>
+  {% for r in requests %}<tr><td class="bold">{{ r.course.code }}</td><td>{{ r.reason }}</td><td><span class="pill {{ r.status|pill }}">{{ r.status|label }}</span></td><td class="num">{{ r.old_exam }}</td><td class="num">{{ r.new_exam|default_if_none:"-" }}</td><td>{{ r.decision_note|default:"-" }}</td></tr>{% endfor %}</tbody></table></div>
+  {% else %}<p class="muted">You have not made any revaluation requests.</p>{% endif %}</article>
+ <article class="card stack"><h2>Courses you can request now</h2>
+  {% for o in options %}<div class="listrow" style="align-items:flex-start;flex-wrap:wrap"><div style="flex:1;min-width:200px"><span class="bold">{{ o.row.course.code }}</span> · {{ o.row.course.title }}<div class="muted small">Semester {{ o.semester }} · external {{ o.row.exam }}/60 · grade {{ o.row.grade }} · window until {{ o.deadline|date:"j M Y, H:i" }}</div></div>
+   <form method="post" class="row" style="flex-wrap:nowrap">{% csrf_token %}<input type="hidden" name="course" value="{{ o.row.course.pk }}"><input name="reason" class="field" maxlength="300" placeholder="Reason for revaluation" aria-label="Reason for revaluation {{ o.row.course.code }}" required style="min-width:220px"><button class="btn sm">Request</button></form></div>
+  {% empty %}<p class="muted">{% if has_results %}No course is open for revaluation right now.{% else %}You have no published results yet.{% endif %}</p>{% endfor %}
+  {% if closed_semesters %}<p class="muted small">The {{ days }}-day window has closed for semester{{ closed_semesters|length|pluralize }} {% for n in closed_semesters %}{{ n }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>{% endif %}</article>
+</div>{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "portal/base.html" %}{% block title %}Grade planner{% endblock %}{% block heading %}Grade planner{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Grade planner</h1><p class="muted" style="margin-top:6px">Add the courses of your next semester, set the grade you expect for each, and see the projected CGPA. Nothing is saved.</p></div>
+ <div class="grid g2">
+  <article class="card"><div class="row between"><h2>Courses</h2><button class="btn" id="add" type="button">Add course</button></div><div id="list" style="margin-top:10px"></div></article>
+  <article class="card stack"><div><h2>Projected CGPA</h2><p class="stat" id="pj">–</p><div class="meter"><i id="pjm" style="width:0"></i></div>
+   <p class="muted small" style="margin-top:10px">Now: CGPA {{ summary.cgpa|default:"–" }} over {{ summary.credits }} credits.</p></div>
+   <div><label class="l" for="tg">Target CGPA: <span id="tgv">8.50</span></label><input id="tg" type="range" min="5" max="10" step="0.05" value="8.5" style="width:100%"><p id="tgo" class="bold" style="margin-top:8px"></p></div></article>
+ </div></div>
+<script>
+(function(){
+ var cur={{ summary.cgpa|default:0|stringformat:"s" }}, curCr={{ summary.credits }}, list=document.getElementById('list'), n=0;
+ var G={{ grades|safe }};
+ function row(){n++;var d=document.createElement('div');d.className='plan';
+  d.innerHTML='<input class="field" aria-label="Course name" placeholder="Course '+n+'"><input class="field" type="number" min="1" max="10" value="3" aria-label="Credits">'
+   +'<select class="field" aria-label="Expected grade">'+G.map(function(g){return '<option value="'+g[1]+'">'+g[0]+' ('+g[1]+')</option>'}).join('')+'</select><button class="btn sec sm" type="button" aria-label="Remove course">x</button>';
+  d.querySelector('button').onclick=function(){d.remove();calc()};d.addEventListener('input',calc);list.appendChild(d);calc();}
+ function calc(){var pts=0,cr=0;list.querySelectorAll('.plan').forEach(function(r){var c=+r.children[1].value||0,p=+r.children[2].value;cr+=c;pts+=c*p});
+  var total=curCr+cr,pj=total?((cur*curCr+pts)/total):0;
+  document.getElementById('pj').textContent=cr?pj.toFixed(2):'–';document.getElementById('pjm').style.width=(pj*10)+'%';
+  var t=+document.getElementById('tg').value;document.getElementById('tgv').textContent=t.toFixed(2);
+  var o=document.getElementById('tgo');
+  if(!cr){o.textContent='Add courses to see what you need.';return}
+  var need=(t*total-cur*curCr)/cr;
+  o.textContent=need>10?'Not reachable with these credits.':need<=0?'You already meet this target.':'Average grade points needed: '+need.toFixed(2);}
+ document.getElementById('add').onclick=row;document.getElementById('tg').oninput=calc;row();row();row();
+})();
+</script>{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "portal/base.html" %}{% load portal_extras %}{% block title %}Dashboard{% endblock %}{% block heading %}Dashboard{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Hello, {{ user.display_name }}</h1><p class="muted" style="margin-top:6px">{{ user.programme }}{% if user.programme %} · {% endif %}Semester {{ user.semester }}</p></div>
+ <div class="grid g3">
+  <article class="card accent"><h3>Cumulative GPA</h3><p class="stat">{% if summary.cgpa %}{{ summary.cgpa }}{% else %}–{% endif %}<small style="font-size:16px;font-weight:400"> / 10</small></p>{% if summary.cgpa %}<div class="meter"><i style="width:{{ summary.cgpa_percent }}%"></i></div>{% endif %}</article>
+  <article class="card"><h3>Credits earned</h3><p class="stat">{{ summary.earned }}<small style="font-size:15px;font-weight:400"> of {{ summary.total_credits }}</small></p><div class="meter"><i style="width:{{ summary.percent }}%"></i></div></article>
+  <article class="card peach"><h3>Backlogs</h3><p class="stat">{{ summary.backlogs }}</p><p class="small" style="margin-top:12px">{% if summary.backlogs %}Failed courses to clear.{% else %}No failed courses.{% endif %}</p></article>
+ </div>
+ <div class="grid g2">
+  <article class="card"><h2>SGPA by semester</h2><p class="muted small" style="margin-top:4px">Select a bar to open that semester's result.</p>
+   {% if summary.trend %}<div class="trend">{% for t in summary.trend %}<a href="{% url 'student_results' %}?semester={{ t.semester }}" aria-label="Semester {{ t.semester }} SGPA {{ t.sgpa }}"><span>{{ t.sgpa }}</span><i style="height:{{ t.height }}%"></i><small>Sem {{ t.semester }}</small></a>{% endfor %}</div>{% else %}<p class="muted" style="margin-top:14px">No published results yet.</p>{% endif %}</article>
+  <article class="card"><div class="row between"><h2>Result status</h2><a class="btn sec sm" href="{% url 'student_results' %}">Open results</a></div><div style="margin-top:10px">
+   {% for s in semesters %}<a class="listrow" href="{% url 'student_results' %}?semester={{ s.n }}"><span>Semester {{ s.n }}</span><span class="pill {{ s.status|pill }}">{{ s.label }}</span></a>{% endfor %}</div></article>
+ </div>
+ <div class="card row"><strong>Quick actions</strong><a class="btn" href="{% url 'student_planner' %}">Plan next semester</a><a class="btn sec" href="{% url 'student_results' %}">Check a semester</a><a class="btn sec" href="{% url 'student_revaluation' %}">Revaluation</a></div>
+</div>{% endblock %}

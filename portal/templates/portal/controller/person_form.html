@@ -1,0 +1,6 @@
+{% extends "portal/base.html" %}{% block title %}{% if person %}Edit{% else %}Add{% endif %} person{% endblock %}{% block heading %}{% if person %}Edit {{ person.username }}{% else %}Add person{% endif %}{% endblock %}
+{% block content %}
+<form method="post" class="card stack" style="max-width:820px" novalidate>{% csrf_token %}{{ form.non_field_errors }}
+ <div class="formgrid">{% for f in form %}<div><label class="l" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{{ f.errors }}{% if f.help_text %}<span class="helptext">{{ f.help_text }}</span>{% endif %}</div>{% endfor %}</div>
+ <div class="row"><button class="btn">Save</button><a class="btn sec" href="{% url 'controller_people' %}">Cancel</a></div>
+</form>{% endblock %}

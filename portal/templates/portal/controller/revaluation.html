@@ -1,0 +1,15 @@
+{% extends "portal/base.html" %}{% load portal_extras %}{% block title %}Revaluation{% endblock %}{% block heading %}Revaluation requests{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Revaluation requests</h1><p class="muted" style="margin-top:6px">Accepting needs the revised external marks. The published result is recalculated.</p></div>
+ <form method="get" class="card row" style="align-items:flex-end"><div><label class="l" for="status">Status</label><select id="status" name="status" class="field"><option value="ALL" {% if status == 'ALL' %}selected{% endif %}>All</option>{% for k, v in statuses %}<option value="{{ k }}" {% if status == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div><button class="btn">Filter</button></form>
+ {% for r in items %}<article class="card stack">
+  <div class="row between"><div><span class="bold">{{ r.student.username }}</span> · {{ r.student.display_name }}<div class="muted small">{{ r.course.code }} · {{ r.course.title }} · semester {{ r.course.semester }} · requested {{ r.created_at|date:"j M Y" }}</div></div><span class="pill {{ r.status|pill }}">{{ r.status|label }}</span></div>
+  <p><span class="muted">Reason:</span> {{ r.reason }}</p>
+  {% if r.status == 'REQUESTED' %}
+   <form method="post" action="{% url 'controller_reval_decide' r.pk %}" class="row" style="align-items:flex-end">{% csrf_token %}
+    <div><label class="l" for="ne{{ r.pk }}">Revised external /{{ max_exam }} (now {{ r.old_exam }})</label><input id="ne{{ r.pk }}" name="new_exam" class="field cell" inputmode="numeric"></div>
+    <div style="flex:1;min-width:200px"><label class="l" for="nt{{ r.pk }}">Note (required to reject)</label><input id="nt{{ r.pk }}" name="note" class="field" maxlength="300"></div>
+    <button class="btn" name="action" value="accept">Accept and update marks</button><button class="btn danger" name="action" value="reject">Reject</button></form>
+  {% else %}<p class="muted small">External marks {{ r.old_exam }}{% if r.new_exam is not None %} → {{ r.new_exam }}{% endif %}{% if r.decision_note %} · {{ r.decision_note }}{% endif %}</p>{% endif %}
+ </article>{% empty %}<div class="card muted">No requests.</div>{% endfor %}
+</div>{% endblock %}

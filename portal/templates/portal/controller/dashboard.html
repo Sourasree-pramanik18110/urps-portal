@@ -1,0 +1,13 @@
+{% extends "portal/base.html" %}{% block title %}Dashboard{% endblock %}{% block heading %}Dashboard{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Hello, {{ user.display_name }}</h1><p class="muted" style="margin-top:6px">Examination Controller</p></div>
+ <div class="grid g3">
+  <a class="card" href="{% url 'controller_approvals' %}" style="color:inherit"><h3>Awaiting approval</h3><p class="stat">{{ pending }}</p></a>
+  <a class="card" href="{% url 'controller_approvals' %}?status=APPROVED" style="color:inherit"><h3>Ready to publish</h3><p class="stat">{{ approved }}</p></a>
+  <a class="card" href="{% url 'controller_revaluation' %}" style="color:inherit"><h3>Revaluation requests</h3><p class="stat">{{ reval_open }}</p></a>
+  <a class="card" href="{% url 'controller_people' %}?role=student" style="color:inherit"><h3>Students</h3><p class="stat">{{ students }}</p></a>
+  <a class="card" href="{% url 'controller_people' %}?role=faculty" style="color:inherit"><h3>Faculty</h3><p class="stat">{{ faculty }}</p></a>
+  <a class="card" href="{% url 'controller_courses' %}" style="color:inherit"><h3>Courses</h3><p class="stat">{{ courses }}</p></a>
+ </div>
+ <article class="card"><h2>Recent activity</h2><div style="margin-top:8px">{% for a in activity %}<div class="listrow"><span>{{ a.user.username|default:"system" }} · {{ a.action }} <span class="muted">{{ a.detail }}</span></span><span class="muted small">{{ a.created_at|date:"j M, H:i" }}</span></div>{% empty %}<p class="muted">No activity yet.</p>{% endfor %}</div></article>
+</div>{% endblock %}

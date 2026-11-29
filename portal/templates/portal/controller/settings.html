@@ -1,0 +1,10 @@
+{% extends "portal/base.html" %}{% block title %}Settings{% endblock %}{% block heading %}Settings{% endblock %}
+{% block content %}<div class="stack">
+ <div><h1>Settings</h1><p class="muted" style="margin-top:6px">Rules the Exam Controller manages.</p></div>
+ <form method="post" class="card stack" style="max-width:460px">{% csrf_token %}
+  <div><label class="l" for="{{ form.reval_window_days.id_for_label }}">{{ form.reval_window_days.label }}</label>{{ form.reval_window_days }}
+   <p class="muted small" style="margin-top:6px">{{ form.reval_window_days.help_text }} Applies to every published result, including ones already published.</p>
+   {% for e in form.reval_window_days.errors %}<div class="err">{{ e }}</div>{% endfor %}</div>
+  <button class="btn" style="width:fit-content">Save settings</button>
+ </form>
+</div>{% endblock %}

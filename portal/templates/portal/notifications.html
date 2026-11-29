@@ -1,0 +1,11 @@
+{% extends "portal/base.html" %}{% load portal_extras %}{% block title %}Notifications{% endblock %}{% block heading %}Notifications{% endblock %}
+{% block content %}
+<div class="stack">
+ <div class="row between"><p class="muted">Select Mark read or Mark unread on a notice.</p>
+  <div class="row"><a class="btn sec" href="?unread={% if unread_only %}0{% else %}1{% endif %}">{% if unread_only %}Show all{% else %}Unread only{% endif %}</a>
+  <form method="post">{% csrf_token %}<button class="btn sec" name="all" value="1">Mark all read</button></form></div></div>
+ {% for n in items %}<div class="card item {% if not n.read %}unread{% endif %} row between"><div><p>{{ n.text }}</p><p class="muted small">{{ n.created_at|date:"j M Y, H:i" }}</p></div>
+  <form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ n.pk }}"><button class="btn sec sm">{% if n.read %}Mark unread{% else %}Mark read{% endif %}</button></form></div>
+ {% empty %}<div class="card muted">No notifications.</div>{% endfor %}
+</div>
+{% endblock %}

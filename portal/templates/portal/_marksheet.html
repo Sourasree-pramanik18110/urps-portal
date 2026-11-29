@@ -1,0 +1,4 @@
+<div class="card tw" style="padding:6px"><table>
+ <thead><tr><th>Code</th><th>Course</th><th class="num">Credits</th><th class="num">Internal</th><th class="num">External</th><th class="num">Total</th><th>Grade</th><th class="num">Points</th><th>Status</th></tr></thead>
+ <tbody>{% for r in data.rows %}<tr><td class="bold">{{ r.course.code }}</td><td>{{ r.course.title }}</td><td class="num">{{ r.credits }}</td><td class="num">{{ r.cw }}</td><td class="num">{{ r.exam }}</td><td class="num">{{ r.total }}</td><td class="bold">{{ r.grade }}</td><td class="num">{{ r.point }}</td><td><span class="pill {% if not r.passed %}bad{% endif %}">{% if r.passed %}Passed{% else %}Failed{% endif %}</span></td></tr>{% endfor %}</tbody>
+</table></div>
