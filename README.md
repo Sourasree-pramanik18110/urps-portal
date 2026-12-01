@@ -1,38 +1,99 @@
 
 # University Result Processing System (URPS)
 
-A web-based University Result Processing System developed using Django to simplify the management, processing, approval and publication of university examination results.
+A web-based University Result Processing System designed to simplify academic result management. The system provides separate interfaces for students, faculty members, and the examination controller to manage marks, process results, publish academic records, and handle revaluation requests.
 
-The system provides separate access for students, faculty and the examination controller. Faculty can enter marks, the controller can review and approve results, and students can view their published marksheets and request revaluation.
+## Live Demo
 
----
+**Live Application:** https://urps-portal.onrender.com
 
-## Project Links
+**GitHub Repository:** https://github.com/Sourasree-pramanik18110/urps-portal
 
-| Resource | Link |
-|---|---|
-| GitHub Repository | [URPS Repository](https://github.com/Sourasree-pramanik18110/urps-portal) |
-| GitHub Pages | [URPS Project Landing Page](https://sourasree-pramanik18110.github.io/urps-portal/) |
-| Live Application | See the latest demo link below |
+The application is deployed using Render.
 
-### Live Demo
-
-> **Note:** The live application is hosted through Cloudflare Quick Tunnel. The URL is temporary and may change whenever the tunnel is restarted. The latest link will be updated here.
-
-**Current Demo URL:**  
-https://tex-bench-assuming-blue.trycloudflare.com
-
-The live application requires the Django backend and Cloudflare Tunnel to be running on the host computer.
+> This project is an academic prototype. All student records, subjects, and marks used for demonstration are sample data and are not official university results.
 
 ---
 
 ## Project Overview
 
-The University Result Processing System (URPS) is designed to manage the academic result process through a centralized web application.
+The University Result Processing System (URPS) is developed to manage the university examination result process through a centralized web application.
 
-It covers the main stages of result processing, including marks entry, validation, result calculation, approval, publication and revaluation. The system also provides student and course management, academic reports and CSV export.
+Faculty members can enter and submit marks, the Examination Controller can review and approve submitted marks before publishing results, and students can view their published semester results and request revaluation when applicable.
 
-The project is implemented using Django and SQLite, without requiring Docker or Node.js.
+The system aims to make result processing more organized, reduce manual effort, and provide role-based access to academic information.
+
+---
+
+## User Roles
+
+### 1. Student
+- View semester-wise results
+- Check pending result status
+- View subject-wise marks
+- View grades and SGPA
+- Print result/marksheet
+- Request revaluation for eligible subjects
+- Track revaluation status
+
+### 2. Faculty
+- Access faculty dashboard
+- View assigned courses
+- Enter internal and external marks
+- Validate marks within the permitted range
+- Submit marks for controller approval
+- Review marks and related academic information
+
+### 3. Examination Controller
+- Review submitted marks
+- Approve and publish results
+- Manage students and faculty
+- Manage courses and subjects
+- Handle revaluation requests
+- Review and update revaluation results
+- Generate result reports
+- View toppers and grade distribution
+- Analyze pass percentages
+- Export report data to CSV
+- Manage system settings
+
+---
+
+## Features
+
+- Role-based authentication and authorization
+- Student, Faculty, and Examination Controller dashboards
+- Student and faculty account management
+- Course and subject management
+- Internal and external marks entry
+- Marks validation
+- Result calculation and grade assignment
+- SGPA calculation
+- Controller approval workflow
+- Result publishing
+- Printable semester marksheets
+- Revaluation request management
+- Revaluation processing
+- Result sheets and academic reports
+- Pass percentage analysis
+- Topper analysis
+- Grade distribution reports
+- CSV report export
+- Login attempt protection and account lockout
+- Responsive web interface
+
+---
+
+## Result Processing Workflow
+
+1. Faculty members enter student marks for their assigned courses.
+2. Marks are validated according to the permitted internal and external limits.
+3. Faculty submit marks for review.
+4. The Examination Controller reviews the submitted marks.
+5. The Controller approves and publishes the results.
+6. Students can view their published results.
+7. Students may request revaluation during the permitted revaluation period.
+8. The Examination Controller processes revaluation requests and updates the applicable records.
 
 ---
 
@@ -40,156 +101,60 @@ The project is implemented using Django and SQLite, without requiring Docker or 
 
 | Technology | Purpose |
 |---|---|
-| Python | Application programming language |
-| Django | Web framework and backend processing |
-| SQLite | Database management |
-| HTML | Page structure |
-| CSS | Interface styling |
-| JavaScript | Client-side interactions |
-| Git & GitHub | Version control and source code hosting |
-| Cloudflare Quick Tunnel | Temporary public access to the local application |
-| GitHub Pages | Static project landing page |
-
----
-
-## User Roles
-
-### 1. Student
-- View published semester results
-- View subject-wise marks and grades
-- Access academic performance details
-- View SGPA and CGPA
-- Print or save marksheets as PDF
-- Submit revaluation requests
-- Track revaluation status
-
-### 2. Faculty
-- Access assigned courses
-- Enter and update student marks
-- Validate marks within the permitted range
-- View submitted marks
-- Make corrections when permitted
-- View subject-related analysis
-
-### 3. Examination Controller
-- Manage students, faculty and courses
-- Review submitted marks
-- Approve or send back results
-- Publish approved results
-- Manage revaluation requests
-- Revise marks following approved revaluation
-- Generate reports and statistics
-- Export result data to CSV
-- Maintain academic records and review audit logs
-
----
-
-## Key Features
-
-- Role-based authentication and access control
-- Student, faculty and course management
-- Marks entry with validation
-- Marks correction tracking
-- Automated total and grade calculation
-- SGPA and CGPA calculation
-- Pass/fail and backlog tracking
-- Result approval and publication workflow
-- Student result viewing
-- Printable marksheets
-- Revaluation request and processing
-- Academic result reports
-- Pass percentage and grade distribution
-- Topper analysis
-- CSV export
-- Audit logging
-- Login attempt restrictions and account lockout
-
----
-
-## Result Processing Workflow
-
-The system follows a structured result-processing workflow.
-
-1. **Marks Entry** – Faculty enter internal and external marks for assigned courses.
-2. **Validation** – The system checks marks against the permitted ranges and validation rules.
-3. **Result Processing** – Total marks, grades, grade points, SGPA, CGPA and pass/fail status are calculated.
-4. **Review** – The Examination Controller reviews the submitted results.
-5. **Approval** – Results are approved or returned for correction.
-6. **Publication** – Approved results are published for students.
-7. **Revaluation** – Students can request revaluation during the permitted period, and the controller can process the request.
-
-### Result Statuses
-
-- Marks Pending
-- Awaiting Approval
-- Approved
-- Sent Back / Rejected
-- Published
-
-Published results are locked from further direct marks editing.
+| Python | Backend programming |
+| Django | Web framework |
+| SQLite | Database |
+| HTML5 | Page structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Client-side functionality |
+| Gunicorn | Production application server |
+| WhiteNoise | Static file serving |
+| Git | Version control |
+| GitHub | Source code hosting |
+| Render | Web application deployment |
 
 ---
 
 ## Demo Credentials
 
-All demo accounts use the password:
+The application includes demonstration accounts for testing the different user roles.
 
-`demo1234`
-
-| Role | Login ID | Demo Details |
+| Role | User ID | Password |
 |---|---|---|
-| Student | `TMSL-2023-001` | Semester 5 marks pending; previous published results available |
-| Faculty | `FAC-001` | Computer Science courses |
-| Faculty | `FAC-002` | MA, PH, CH, EE, ME and EC courses |
-| Faculty | `FAC-003` | HU and OE courses |
-| Controller | `EXAM-001` | Result approval, publication, management and reports |
+| Student | `TMSL-2023-001` | `demo1234` |
+| Faculty | `FAC-001` | `demo1234` |
+| Examination Controller | `EXAM-001` | `demo1234` |
 
-The demo dataset also contains additional students, courses and semester results. Several semester 5 results are available for the approval and reporting workflow.
+Additional sample accounts and academic records may be available in the seeded demonstration database.
 
 ---
 
-## Demonstration Workflow
+## Demonstration Guide
 
-To demonstrate the major system functionalities:
+### Student Workflow
+1. Sign in using the student demo account.
+2. View the student dashboard.
+3. Check published and pending semesters.
+4. Open subject-wise marks and grades.
+5. View or print the marksheet.
+6. Submit a revaluation request if eligible.
 
-1. Log in as the student `TMSL-2023-001` and check the semester 5 result status.
-2. Log in as faculty `FAC-001`.
-3. Open Marks Entry and select the assigned courses.
-4. Enter or update marks for the demo student.
-5. Demonstrate marks validation by entering an invalid mark and observing the validation message.
-6. Log in as the Examination Controller using `EXAM-001`.
-7. Open Approvals and review the submitted result.
-8. Approve and publish the result.
-9. Log in as the student again and view the published marksheet.
-10. Print or save the marksheet as PDF.
-11. Submit a revaluation request as the student.
-12. Process the revaluation request as the controller.
-13. Open Reports and demonstrate result sheets, statistics, grade distribution, topper analysis and CSV export.
-14. Demonstrate student and course management if required.
+### Faculty Workflow
+1. Sign in using the faculty demo account.
+2. Open the faculty dashboard.
+3. Select an assigned course.
+4. Enter internal and external marks.
+5. Review the marks.
+6. Submit the marks for approval.
 
----
-
-## SRS and DFD Coverage
-
-The system implements the major processes described in the Software Requirements Specification and Data Flow Diagrams.
-
-| DFD Process | Requirement Coverage | Implemented Functionality |
-|---|---|---|
-| 1.0 User Management | FR-1.1 to FR-1.7 | Authentication, role-based menus, session timeout, logout, password change, account lockout and account management |
-| 2.0 Student and Course Management | FR-2.1 to FR-2.8 | Add, edit, delete, search, duplicate checks, confirmation messages and CSV student import |
-| 3.0 Marks Entry | FR-3.1 to FR-3.7 | Assigned-course access, marks validation, all-or-nothing saving, correction logs and publication locking |
-| 4.0 Result Processing | FR-4.1 to FR-4.8 | Missing marks validation, mark correction, total, grades, SGPA, CGPA, pass/fail, backlog, approval and publication |
-| 5.0 Result Viewing and Revaluation | FR-5.1 to FR-5.9 | Published results, printable marksheets, revaluation requests, verification, revaluation window and status tracking |
-| 6.0 Report Generation | FR-6.1 to FR-6.5 | Result sheets, academic statistics, CSV export, printing and subject analysis |
-
-### Non-Functional Considerations
-
-- Passwords are hashed using Django's password handling.
-- Forms use CSRF protection.
-- Pages enforce role-based access restrictions.
-- Students can access only their own published results.
-- CSV exports include spreadsheet formula neutralization.
-- Marks entry, approvals, revaluation and account changes are recorded in audit logs.
+### Examination Controller Workflow
+1. Sign in using the controller demo account.
+2. Review pending marks submissions.
+3. Approve the submitted marks.
+4. Publish the results.
+5. Review student result records.
+6. Process revaluation requests.
+7. Generate result reports and export report data.
 
 ---
 
@@ -197,17 +162,17 @@ The system implements the major processes described in the Software Requirements
 
 ### Prerequisites
 
-- Python 3.10 or newer
+- Python 3.10 or later
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Sourasree-pramanik18110/urps-portal.git
 cd urps-portal
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 **Windows:**
 
@@ -216,32 +181,32 @@ python -m venv venv
 venv\Scripts\activate
 ```
 
-**Linux / macOS:**
+**Linux/macOS:**
 
 ```bash
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Apply database migrations
+### 4. Apply Database Migrations
 
 ```bash
 python manage.py migrate
 ```
 
-### 5. Load demo data
+### 5. Load Demonstration Data
 
 ```bash
 python manage.py seed_demo
 ```
 
-### 6. Start the Django development server
+### 6. Start the Development Server
 
 ```bash
 python manage.py runserver
@@ -249,13 +214,15 @@ python manage.py runserver
 
 Open the application in your browser:
 
-http://127.0.0.1:8000
+```text
+http://127.0.0.1:8000/
+```
 
 ---
 
-## Running the Automated Tests
+## Automated Testing
 
-The project includes automated tests covering important business rules and system workflows.
+The project includes automated tests covering important application functionality.
 
 Run the tests using:
 
@@ -263,19 +230,18 @@ Run the tests using:
 python manage.py test portal
 ```
 
-### Test Coverage Areas
+The test suite covers areas including:
 
-- Grade boundaries
-- SGPA rounding
+- Grade calculation
+- SGPA calculation and rounding
 - Marks validation
-- Result approval workflow
-- Revaluation rules
+- Result processing
+- Approval and publication workflow
+- Revaluation processing
 - Report generation
-- Role-based access
-- Login lockout
+- Role-based permissions
+- Login protection and account lockout
 - Account management
-
-**Total automated tests: 59**
 
 ---
 
@@ -291,119 +257,80 @@ urps-portal/
 │   └── asgi.py
 │
 ├── portal/
+│   ├── management/
+│   │   └── commands/
+│   │       └── seed_demo.py
+│   ├── migrations/
+│   ├── static/
+│   │   └── portal/
+│   │       ├── portal.js
+│   │       └── style.css
+│   ├── templates/
 │   ├── models.py
-│   ├── services.py
 │   ├── views.py
 │   ├── forms.py
-│   ├── tests.py
-│   ├── templates/
-│   ├── static/
+│   ├── services.py
 │   ├── curriculum.py
-│   └── management/
-│       └── commands/
-│           └── seed_demo.py
+│   ├── tests.py
+│   └── urls.py
 │
-├── index.html
 ├── manage.py
 ├── requirements.txt
-└── README.md
+├── README.md
+└── index.html
 ```
-
-### Important Files
-
-| File | Description |
-|---|---|
-| `portal/models.py` | Database models for users, courses, marks, results, revaluation, notifications and audit logs |
-| `portal/services.py` | Core business logic for grading, result processing, workflow, revaluation and reports |
-| `portal/views.py` | Application views and role-based page functionality |
-| `portal/forms.py` | Forms and validation logic |
-| `portal/tests.py` | Automated system tests |
-| `portal/curriculum.py` | Sample academic curriculum |
-| `config/settings.py` | Django configuration and system settings |
-| `index.html` | Static GitHub Pages landing page |
-| `manage.py` | Django project management entry point |
 
 ---
 
-## GitHub Pages
+## Database
 
-The repository also contains a static landing page (`index.html`) published through GitHub Pages.
+The project uses SQLite for storing application data, including user accounts, student records, academic courses, marks, results, and revaluation information.
 
-GitHub Pages is used for the project overview and navigation. It does not run the Django backend or database.
-
-The functional application is accessed through the Django server using Cloudflare Quick Tunnel during the live demonstration.
+SQLite is suitable for this academic prototype and demonstration environment.
 
 ---
 
-## Resetting the Demo Data
+## Deployment
 
-To reset the demo database and restore the original demo dataset:
+The web application is hosted on Render.
 
-```bash
-python manage.py seed_demo --reset
-```
+**Deployment URL:** https://urps-portal.onrender.com
 
-This restores the demonstration data for the application.
+The application uses Django with Gunicorn for serving requests and WhiteNoise for static file handling.
 
----
-
-## Configurable Settings
-
-College-specific and academic configuration options are available in `config/settings.py`.
-
-| Setting | Description |
-|---|---|
-| `GRADES` | Grade scale, minimum marks, grade letters and grade points |
-| `PASS_POINT` | Minimum grade points required to pass |
-| `MAX_INTERNAL` | Maximum internal marks |
-| `MAX_EXTERNAL` | Maximum external marks |
-| `REVAL_WINDOW_DAYS` | Default revaluation window |
-| `MAX_LOGIN_ATTEMPTS` | Maximum permitted login attempts |
-| `LOCKOUT_MINUTES` | Account lockout duration |
-
-For production deployment, configure a secure `DJANGO_SECRET_KEY`, disable debug mode, configure allowed hosts, and replace demo credentials.
-
-The Django administration interface is available at:
-
-`/django-admin/`
-
-Create an administrator account using:
-
-```bash
-python manage.py createsuperuser
-```
+The source code is maintained in GitHub, and the deployment is configured using the repository.
 
 ---
 
 ## Limitations
 
-- SQLite is used as the database for the prototype.
-- A production deployment should use a suitable database such as PostgreSQL or MySQL.
-- Marksheets and reports can be saved as PDF using the browser's Print dialog.
-- Notifications are displayed within the portal; emails are not sent.
-- Sample students, subjects and marks are for demonstration purposes and do not represent official academic results.
-- The live demonstration link uses Cloudflare Quick Tunnel and is temporary.
-- GitHub Pages hosts only the static project landing page; backend-dependent functionality requires the Django application to be running.
+- The system uses sample academic records for demonstration.
+- SQLite is used as the database.
+- The application is intended as an academic prototype rather than a production university system.
+- Email notifications are not integrated.
+- The application does not connect to an official university database.
+- Data availability may be affected by the hosting environment's storage configuration.
 
 ---
 
-## Future Improvements
+## Future Enhancements
 
-- Permanent application hosting
-- Production database integration
-- Email notification support
-- Improved dashboard analytics
-- Additional report formats
-- Enhanced security and deployment configuration
-
----
-
-## Repository
-
-GitHub:  
-https://github.com/Sourasree-pramanik18110/urps-portal
+- Integration with a production-grade database
+- Email and notification integration
+- Enhanced academic analytics
+- Additional security enhancements
+- Advanced data import and validation
+- Improved backup and recovery mechanisms
+- Integration with official university systems
 
 ---
 
-**University Result Processing System (URPS)**  
-Academic Project Prototype — 2026
+## Academic Project
+
+**Project Name:** University Result Processing System (URPS)
+
+**Purpose:** Academic project and web application prototype for university result management.
+
+**Live Application:** https://urps-portal.onrender.com
+
+**Repository:** https://github.com/Sourasree-pramanik18110/urps-portal
