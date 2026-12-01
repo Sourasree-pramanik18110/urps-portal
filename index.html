@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URPS | University Result Processing System</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #1e293b;
+    }
+
+    .navbar {
+      background: #ffffff;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      background: #1f4e79;
+      color: white;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .brand h2 {
+      color: #1f4e79;
+      font-size: 20px;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 3px;
+      letter-spacing: 1px;
+    }
+
+    .nav-label {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 85px 8% 75px;
+      background: linear-gradient(120deg, #173c66, #2876a8);
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 1150px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .hero-text {
+      max-width: 650px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.13);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      color: #bde4ff;
+    }
+
+    .hero p {
+      color: #e0efff;
+      line-height: 1.8;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 13px 23px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #1f4e79;
+    }
+
+    .btn-primary:hover {
+      background: #eaf4ff;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      border: 1px solid rgba(255,255,255,0.5);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Portal Preview */
+    .hero-card {
+      background: white;
+      color: #1e293b;
+      border-radius: 16px;
+      padding: 30px;
+      width: 330px;
+      min-width: 300px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    .hero-card h3 {
+      color: #1f4e79;
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+
+    .hero-card p {
+      color: #64748b;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .portal-item {
+      padding: 15px;
+      background: #f5f8fc;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .portal-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: #e0efff;
+      color: #1f4e79;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+    }
+
+    .portal-item strong {
+      font-size: 14px;
+      display: block;
+    }
+
+    .portal-item small {
+      color: #64748b;
+      font-size: 12px;
+      display: block;
+      margin-top: 4px;
+    }
+
+    /* Features Section */
+    .section {
+      max-width: 1150px;
+      margin: auto;
+      padding: 65px 20px;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-heading h2 {
+      font-size: 29px;
+      color: #1f4e79;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: #64748b;
+      font-size: 15px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature {
+      background: white;
+      padding: 28px;
+      border-radius: 13px;
+      border: 1px solid #e7edf4;
+      transition: 0.2s;
+    }
+
+    .feature:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(31,78,121,0.08);
+    }
+
+    .feature-icon {
+      background: #eaf3fb;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      font-size: 22px;
+      margin-bottom: 18px;
+    }
+
+    .feature h3 {
+      margin-bottom: 10px;
+      color: #1f4e79;
+      font-size: 17px;
+    }
+
+    .feature p {
+      color: #64748b;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Workflow Section */
+    .workflow {
+      background: white;
+      padding: 55px 8%;
+    }
+
+    .workflow-inner {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .step {
+      padding: 20px;
+      border-left: 3px solid #2876a8;
+      background: #f5f8fc;
+      border-radius: 5px;
+    }
+
+    .step-number {
+      color: #2876a8;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .step h4 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #64748b;
+    }
+
+    /* Call to Action */
+    .cta {
+      text-align: center;
+      padding: 65px 20px;
+      background: #edf4fb;
+    }
+
+    .cta h2 {
+      color: #1f4e79;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .cta p {
+      color: #64748b;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+
+    .cta .btn-primary {
+      background: #1f4e79;
+      color: white;
+    }
+
+    /* Footer */
+    .footer {
+      background: #163754;
+      color: #d9e8f6;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .footer strong {
+      color: white;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 850px) {
+      .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-card {
+        width: 100%;
+      }
+
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .navbar {
+        padding: 15px 5%;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .hero {
+        padding: 55px 6%;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .features,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="logo">UR</div>
+      <div>
+        <h2>URPS</h2>
+        <span>UNIVERSITY RESULT PROCESSING SYSTEM</span>
+      </div>
+    </div>
+
+    <div class="nav-label">Academic Result Portal</div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+
+      <div class="hero-text">
+        <div class="tag">University Academic Management</div>
+
+        <h1>
+          A Smarter Way to<br>
+          <span>Manage Academic Results</span>
+        </h1>
+
+        <p>
+          University Result Processing System provides a centralized platform
+          for managing marks, processing academic results, reviewing grades,
+          and accessing student performance records through a streamlined
+          digital workflow.
+        </p>
+
+        <div class="buttons">
+          <a class="btn btn-primary"
+             href="https://github.com/Sourasree-pramanik18110/urps-portal">
+            Open URPS Project →
+          </a>
+
+          <a class="btn btn-secondary"
+             href="https://github.com/Sourasree-pramanik18110/urps-portal">
+            View Project Repository
+          </a>
+        </div>
+      </div>
+
+      <!-- Portal Overview Card -->
+      <div class="hero-card">
+        <h3>Portal Overview</h3>
+        <p>Academic result management workflow</p>
+
+        <div class="portal-item">
+          <div class="portal-icon">👨‍🎓</div>
+          <div>
+            <strong>Student Portal</strong>
+            <small>View results and academic records</small>
+          </div>
+        </div>
+
+        <div class="portal-item">
+          <div class="portal-icon">📝</div>
+          <div>
+            <strong>Faculty Portal</strong>
+            <small>Enter and manage student marks</small>
+          </div>
+        </div>
+
+        <div class="portal-item">
+          <div class="portal-icon">✓</div>
+          <div>
+            <strong>Result Approval</strong>
+            <small>Review, approve and publish results</small>
+          </div>
+        </div>
+
+        <div class="portal-item">
+          <div class="portal-icon">📊</div>
+          <div>
+            <strong>Reports & Analytics</strong>
+            <small>Academic performance summaries</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="section-heading">
+      <h2>Key System Features</h2>
+      <p>Core functionalities of the University Result Processing System</p>
+    </div>
+
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">🔐</div>
+        <h3>Secure Role-Based Access</h3>
+        <p>Separate access and permissions for students, faculty and administrators based on their roles.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📝</div>
+        <h3>Marks Management</h3>
+        <p>Faculty can enter, update and manage marks for assigned courses and students.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⚙️</div>
+        <h3>Automated Result Processing</h3>
+        <p>Marks are processed using the system's defined grading and result calculation rules.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <h3>Academic Performance</h3>
+        <p>View semester performance, grades, SGPA and CGPA information.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🔄</div>
+        <h3>Review & Revaluation</h3>
+        <p>Supports result review workflows and revaluation requests.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📑</div>
+        <h3>Reports & Export</h3>
+        <p>Generate result reports and export academic records for further use.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Workflow -->
+  <section class="workflow">
+    <div class="workflow-inner">
+
+      <div class="section-heading">
+        <h2>How the System Works</h2>
+        <p>A structured process for result preparation and publication</p>
+      </div>
+
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">STEP 01</div>
+          <h4>Marks Entry</h4>
+          <p>Faculty enter student marks for their assigned subjects.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">STEP 02</div>
+          <h4>Validation</h4>
+          <p>The system checks submitted marks against configured rules.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">STEP 03</div>
+          <h4>Review & Approval</h4>
+          <p>Results go through the appropriate review and approval process.</p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">STEP 04</div>
+          <h4>Publication</h4>
+          <p>Approved results are published for students to access.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="cta">
+    <h2>Access the University Result Processing System</h2>
+    <p>
+      Visit the project repository to explore the system and access
+      the latest live demonstration link.
+    </p>
+
+    <a class="btn btn-primary"
+       href="https://github.com/Sourasree-pramanik18110/urps-portal">
+      Launch URPS Project
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <strong>URPS — University Result Processing System</strong><br>
+    Academic Project Prototype<br>
+    © 2026 University Result Processing System
+  </footer>
+
+</body>
+</html>
